@@ -1076,12 +1076,15 @@ def build_page():
 
 def main():
     cv = build_page()
-    here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "entry.png")
-    save_png(cv, out)
     outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     if os.path.isdir(outdir):
         save_png(cv, os.path.join(outdir, "entry.png"))
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "entry.png")
+    try:
+        save_png(cv, out)
+    except OSError:
+        pass
     print("wrote", out)
 
 
